@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Lückentext Prüfung</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#cfefff;
+padding:30px;
+}
+
+.wrapper{
+max-width:1200px;
+margin:auto;
+}
+
+.layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.box{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+.text{
+line-height:1.7;
+}
+
+.lucke{
+background:#eee;
+padding:4px 8px;
+border-radius:4px;
+font-weight:bold;
+}
+
+.option{
+display:flex;
+align-items:flex-start;
+gap:10px;
+padding:10px;
+border:1px solid #ccc;
+border-radius:6px;
+margin:8px 0;
+transition:0.25s;
+}
+
+.option:hover{
+background:#e8f7ff;
+transform:scale(1.02);
+}
+
+input{
+width:50px;
+padding:4px;
+}
+
+.correct{
+background:#b9f6ca;
+border-color:#1b8f3b;
+}
+
+.wrong{
+background:#ffcdd2;
+border-color:#b71c1c;
+}
+
+.buttons{
+text-align:center;
+margin-top:25px;
+}
+
+button{
+padding:12px 22px;
+margin:6px;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+.check{
+background:#4CAF50;
+color:white;
+}
+
+.restart{
+background:#f44336;
+color:white;
+}
+
+.result{
+margin-top:20px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="layout">
+
+<div class="box">
+
+<h2>E-Books: Die Zukunft des Lesens?</h2>
+
+<div class="text">
+
+<p>
+In den letzten Jahren hat sich der Buchmarkt stark verändert.
+Immer mehr Leser greifen statt zum gedruckten Buch zum digitalen E-Book.
+<span class="lucke">[1]</span>
+Mit wenigen Klicks kann man heute Tausende Bücher herunterladen.
+</p>
+
+<p>
+Ein großer Vorteil digitaler Bücher ist ihre Verfügbarkeit.
+<span class="lucke">[2]</span>
+Besonders auf Reisen ist das praktisch, weil man kein schweres Gepäck tragen muss.
+</p>
+
+<p>
+Trotz dieser Vorteile bevorzugen viele Menschen weiterhin gedruckte Bücher.
+<span class="lucke">[3]</span>
+Für sie gehört der Geruch von Papier und das Umblättern der Seiten zum Leseerlebnis dazu.
+</p>
+
+<p>
+Auch im Bildungsbereich spielen E-Books eine immer größere Rolle.
+<span class="lucke">[4]</span>
+Studierende können beispielsweise schnell nach bestimmten Begriffen suchen oder Notizen direkt im Text machen.
+</p>
+
+<p>
+Allerdings gibt es auch Kritik an dieser Entwicklung.
+<span class="lucke">[5]</span>
+Außerdem stellt sich die Frage, ob digitale Plattformen langfristig den Buchmarkt dominieren werden.
+</p>
+
+<p>
+Fest steht jedoch, dass sowohl digitale als auch gedruckte Bücher ihre eigenen Vorteile haben.
+<span class="lucke">[6]</span>
+Viele Experten gehen deshalb davon aus, dass beide Formate auch in Zukunft nebeneinander existieren werden.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="box">
+
+<h3>Welche Sätze passen in die Lücken?</h3>
+<p>Zwei Sätze passen nicht.</p>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>A</b> Manche Kritiker befürchten außerdem eine stärkere Abhängigkeit von großen Technologieunternehmen.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>B</b> Ein einziger E-Reader kann eine ganze Bibliothek ersetzen.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>C</b> Deshalb investieren viele Verlage zunehmend in digitale Formate.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>D</b> Dennoch bleibt das klassische Buch für viele Leser emotional bedeutsam.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>E</b> Besonders junge Menschen lesen heute häufiger auf Smartphones oder Tablets.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>F</b> Digitale Technologien verändern auch die Art und Weise, wie wir lernen.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>G</b> Früher wurden Bücher ausschließlich von Hand geschrieben.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>H</b> Viele Leser besuchen außerdem gern öffentliche Bibliotheken.
+</div>
+
+</div>
+
+</div>
+
+
+<div class="buttons">
+<button class="check" onclick="checkAnswers()">Antworten überprüfen</button>
+<button class="restart" onclick="restart()">Neu starten</button>
+</div>
+
+<div id="result" class="result"></div>
+
+</div>
+
+<script>
+
+const solutions={
+"E":1,
+"B":2,
+"D":3,
+"F":4,
+"A":5,
+"C":6
+};
+
+function checkAnswers(){
+
+let score=0;
+
+document.querySelectorAll(".option").forEach(opt=>{
+
+let letter=opt.querySelector("b").innerText;
+let value=opt.querySelector("input").value;
+
+if(value==="") return;
+
+if(solutions[letter]==value){
+opt.classList.add("correct");
+score++;
+}else{
+opt.classList.add("wrong");
+}
+
+});
+
+document.getElementById("result").innerText="Ergebnis: "+score+" / 6 richtig";
+
+}
+
+function restart(){
+
+document.querySelectorAll("input").forEach(i=>i.value="");
+
+document.querySelectorAll(".option").forEach(opt=>{
+opt.classList.remove("correct","wrong");
+});
+
+document.getElementById("result").innerText="";
+
+}
+
+</script>
+
+</body>
+</html>
